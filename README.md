@@ -187,36 +187,6 @@ Entering successive targets `90 → -90 → 180 → 0 → -90` and watching the 
 
 ---
 
-## Task 5 — Quadrature encoder readout (C++)
-
-`encoder.cpp` is a self-contained `QuadratureEncoder` class that reads channels A and B via pigpio alert callbacks and applies **x4 decoding** through a 16-entry lookup table indexed by `(prev_state << 2) | next_state`. Every transition counts, in either direction.
-
-```cpp
-static const int8_t delta[16] = {
-    //  next: 00  01  10  11
-           0,  1, -1,  0,   // prev 00
-          -1,  0,  0,  1,   // prev 01
-           1,  0,  0, -1,   // prev 10
-           0, -1,  1,  0    // prev 11
-};
-```
-
-Implementation notes:
-
-- **`std::atomic` everywhere** — the pigpio alert callback runs on a separate thread from the main loop, so `count_`, `lastState_`, `lastVelTime_`, and `lastVelCount_` are all atomic. No locks, no torn reads.
-- **`gpioGlitchFilter(50 µs)`** rejects contact bounce and EMI spikes shorter than the filter window without missing real edges from a reasonably-geared motor.
-- **5 V → 3.3 V level shifter is required.** Rover 5 encoders run at 5 V; the Pi's GPIO is 3.3 V tolerant only. Without a shifter, the Pi will be damaged. This is documented at the top of the file in case anyone copies the code into a new project.
-
-### Test output
-
-`pigs r 17` and `pigs r 27` confirmed both encoder channels were reaching the Pi at the expected logic level (after the shifter), and the compiled program then printed live counts and ω in rad/s as the wheel was turned by hand:
-
-<p align="center">
-  <img src="docs/14_encoder_test.jpg" alt="Encoder test output" width="60%">
-</p>
-
----
-
 ## How to run
 
 ### Dependencies (Raspberry Pi OS / Debian)
