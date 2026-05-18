@@ -6,18 +6,16 @@ A tracked mobile robot built on the Rover 5 chassis, controlled by a Raspberry P
 
 ## Demo
 
-<!-- ============================================================
-     TODO: Replace the line below with your demo GIF.
-
-     Put your GIF at:    docs/demo.gif
-     Then update to:     ![demo](docs/demo.gif)
-
-     Recommended: 10-15 second loop, 480p width, 15 fps, < 5MB.
-     Convert MP4 -> GIF at https://ezgif.com/video-to-gif or with:
-       ffmpeg -i input.mp4 -vf "fps=15,scale=480:-1" -loop 0 docs/demo.gif
-     ============================================================ -->
-
-*Demo GIF coming soon — phone joystick teleoperation + IMU PD rotation to a 90° target.*
+<table>
+<tr>
+<td width="50%"><img src="docs/demo_joystick.gif" alt="Phone joystick teleoperation"></td>
+<td width="50%"><img src="docs/demo_imu_pd.gif" alt="IMU PD yaw rotation to 90°"></td>
+</tr>
+<tr>
+<td align="center"><em>Phone joystick teleoperation over WiFi</em></td>
+<td align="center"><em>IMU-based PD controller rotating to 90° target</em></td>
+</tr>
+</table>
 
 ---
 
